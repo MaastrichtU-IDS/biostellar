@@ -1,0 +1,38 @@
+# A hand-made biostellar nanopublication in the shape `biostellar export` writes today (December 2026).
+# Not taken from any source record. Aspirin inhibiting COX-1 is public knowledge, and the source
+# record IRI below is invented. Unsigned, no trusty URI.
+@prefix : <https://w3id.org/biostellar/np/example-aspirin-cox1#> .
+@prefix np: <http://www.nanopub.org/nschema#> .
+@prefix bs: <https://w3id.org/biostellar/ontology/> .
+@prefix sulo: <https://w3id.org/sulo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Head {
+  <https://w3id.org/biostellar/np/example-aspirin-cox1> a np:Nanopublication ;
+    np:hasAssertion :assertion ; np:hasProvenance :provenance ; np:hasPublicationInfo :pubinfo .
+}
+
+# A SULO pattern. Variables are typed by the classes the source names, the step is typed by the relation,
+# and each participant takes part through a role.
+:assertion {
+  :drug a <https://bioregistry.io/CHEMBL.COMPOUND:CHEMBL25> .
+  :target a <https://bioregistry.io/UniProtKB:P23219> .
+  :s1 a bs:Inhibition ; sulo:hasParticipant :s1-r1 , :s1-r2 .
+  :s1-r1 a bs:AgentRole ; sulo:isFeatureOf :drug .
+  :s1-r2 a bs:TargetRole ; sulo:isFeatureOf :target .
+}
+
+:provenance {
+  :assertion prov:wasDerivedFrom <https://w3id.org/biostellar/source/example/0/CHEMBL25%7CP23219> ;
+    bs:evidenceType <http://purl.obolibrary.org/obo/ECO_0000305> .
+}
+
+:pubinfo {
+  :assertion a bs:StatementDescription , sulo:InformationObject ;
+    bs:hasStep :s1 ; bs:pattern "action:INHIBITOR" ;
+    sulo:refersTo <https://bioregistry.io/CHEMBL.COMPOUND:CHEMBL25> , <https://bioregistry.io/UniProtKB:P23219> , bs:Inhibition .
+  <https://w3id.org/biostellar/np/example-aspirin-cox1> dct:license <https://creativecommons.org/licenses/by-sa/3.0/> ;
+    dct:created "2026-11-27T10:24:37+00:00"^^xsd:dateTime .
+}

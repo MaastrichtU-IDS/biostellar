@@ -7,3 +7,5 @@ and for the work on publishing it as nanopublications. Built at the Institute of
 - `np/index.html`, biostellar as nanopublications
 
 The graph is research only for now and is not distributed from here. These pages describe it.
+- `np/examples/`, one hand-made nanopublication (aspirin inhibits COX-1, invented source record) in the current
+  export form and in the proposed form, as TriG
