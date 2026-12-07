@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>biostellar nanopublications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a status page for two collaborators, exact and calm
+   IDEA a specimen card, one nanopublication laid open with its four graphs labelled like plates
+   PICTURE the four graphs of one nanopublication side by side, with the IRI before and after signing beneath
+   COLOUR plum-black ground, white ink, rose for assertion, dusk for head and pubinfo, pale lilac for provenance
+   TYPE Inter Tight 300 display + Inter text + JetBrains Mono for IRIs
+   LAYOUT title and figures across the top, the specimen full width under them; phone stacks the four graphs */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d9cfe0;--mute:#a998b4;--line:#3a2a42;--panel:#22152a;--rose:#ff8fa3;--dusk:#8f7aa8;--lil:#c9b8e8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.note{background:#2b1a33;border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:14px;color:var(--soft)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(36px,5.2vw,60px);text-wrap:balance;max-width:16ch}
+h2{font-weight:500;font-size:clamp(26px,3vw,36px);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:600;font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch;color:var(--soft)}
+.lede{font:300 clamp(18px,2vw,21px)/1.35 "Inter Tight",Inter,sans-serif;color:var(--ink);max-width:46ch;margin-top:14px}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px 24px}
+.fig b{display:block;font:300 clamp(26px,3.2vw,38px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;overflow-wrap:anywhere}
+.spec{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line);padding-top:18px}
+.spec .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;align-items:baseline;margin-bottom:12px}
+.spec .cap span{font-size:14px;color:var(--mute)}
+.graphs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,1.2fr);gap:10px}
+.g{border-radius:8px;padding:12px 14px;background:var(--panel);border-top:4px solid var(--dusk)}
+.g h3{font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.g h3 small{font:400 13px Inter,sans-serif;color:var(--mute)}
+.g ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.g li{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.4;color:var(--soft);overflow-wrap:anywhere}
+.g li em{font-style:normal;color:var(--mute)}
+.g.as{border-top-color:var(--rose)}
+.g.pr{border-top-color:var(--lil)}
+.iri{margin-top:12px;display:grid;gap:6px}
+.iri div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;align-items:baseline;font-size:14px}
+.iri .bad{color:#ffb4b4}.iri .ok{color:#c8f5c8}
+.light{background:#fbf7fc;color:#1a0f1f}
+.light p{color:#3b2c44}
+.light a{color:#b0254a}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #e3d8e8;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:#5a4a63}
+td.c,th.c{text-align:center;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dark td,.dark th{border-color:var(--line)}.dark th{color:var(--mute)}
+.q{display:grid;gap:6px;margin-top:6px}
+.q .r{display:grid;grid-template-columns:15em minmax(0,1fr) 5em;gap:12px;align-items:center;font-size:14px}
+.q .tr{height:16px}
+.q .b{height:100%;border-radius:0 3px 3px 0;background:#b9a7c6;min-width:2px}
+.q .b.hot{background:#e0566f}.q .b.fix{background:#2f9d6a}
+.q .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ol{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:70ch}
+ol li{color:var(--soft)}
+.light ol li{color:#3b2c44}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px}
+footer{border-top:1px solid var(--line)}
+footer p{color:var(--mute);font-size:14px}
+@media(max-width:1000px){.graphs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.graphs{grid-template-columns:minmax(0,1fr)}.iri div{grid-template-columns:minmax(0,1fr);gap:0}.q .r{grid-template-columns:minmax(0,1fr) 4.6em}.q .r .tr{grid-column:1/-1;order:3}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<div class="note">Research only, not for redistribution. Nothing on this page has been published to the nanopublication network, and no biostellar data has been shared.</div>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>biostellar as nanopublications</h1>
+        <p class="lede">The open layers of biostellar 2026-12 export as 8.5 million nanopublications that nanopub-java signs and checks cleanly and rete answers exactly. Two small format changes would make them fit the network.</p>
+      </div>
+      <div class="figs">
+        <div class="fig"><b>8,501,076</b><span>nanopublications, one per description</span></div>
+        <div class="fig"><b>238.4 M</b><span>quads, 2.5 GB gzipped N-Quads</span></div>
+        <div class="fig"><b>5,227 of 5,227</b><span>test-signed, trusty with valid signatures</span></div>
+        <div class="fig"><b>7 ms</b><span>to sign each one</span></div>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="cap"><h3>One nanopublication, laid open</h3><span>A hand-made example in the proposed form. Aspirin inhibits COX-1, written as a SULO pattern.</span></div>
+      <div class="graphs">
+        <div class="g"><h3>Head <small>4 triples</small></h3><ul><li>: a np:Nanopublication</li><li>: np:hasAssertion :assertion</li><li>: np:hasProvenance :provenance</li><li>: np:hasPublicationInfo :pubinfo</li></ul></div>
+        <div class="g as"><h3>Assertion <small>the SULO pattern</small></h3><ul><li>:drug a CHEMBL:CHEMBL25</li><li>:target a UniProtKB:P23219</li><li>:s1 a bs:Inhibition</li><li>:s1 sulo:hasParticipant :s1-r1, :s1-r2</li><li>:s1-r1 a bs:AgentRole; sulo:isFeatureOf :drug</li><li>:s1-r2 a bs:TargetRole; sulo:isFeatureOf :target</li></ul></div>
+        <div class="g pr"><h3>Provenance <small>source and evidence</small></h3><ul><li>:assertion prov:wasDerivedFrom <em>&lt;source record&gt;</em></li><li>:assertion bs:evidenceType ECO:0000305</li><li><em>and dct:references to papers where the source gives them</em></li></ul></div>
+        <div class="g"><h3>Pubinfo <small>for indexing</small></h3><ul><li>:assertion bs:pattern "action:INHIBITOR"</li><li>:assertion sulo:refersTo CHEMBL25, P23219</li><li>: npx:hasNanopubType bs:StatementDescription <em>new</em></li><li>: rdfs:label "aspirin inhibits …" <em>new</em></li><li>: dct:creator <em>owner's ORCID, new</em></li><li>: dct:license, dct:created</li></ul></div>
+      </div>
+      <div class="iri">
+        <div><span>Today, signed</span><span class="mono bad">https://w3id.org/biostellar/np/&lt;hash&gt;/RA…/%23Head</span></div>
+        <div><span>Proposed, signed</span><span class="mono ok">https://w3id.org/biostellar/np/&lt;hash&gt;/RA…/Head</span></div>
+        <div><span>Network namespace</span><span class="mono ok">https://w3id.org/np/RA…/Head</span></div>
+      </div>
+    </div>
+    <div class="links"><a href="#made">What was made</a><a href="#signing">Signing test</a><a href="#rete">Queries with rete</a><a href="#tobias">Questions for Tobias</a><a href="#carlos">Feedback for Carlos</a><a href="#next">Next steps</a></div>
+  </div>
+</header>
+
+<section class="band light" id="made">
+  <div class="wrap cols">
+    <div>
+      <h2>An export of the open layers, checked against the build</h2>
+      <p>A new <code>biostellar export</code> command writes every description of a build as one unsigned nanopublication in gzipped N-Quads, 200,000 per file, with a SHA-256 for each file. Restricted layers (CTD, openFDA) and restricted descriptions are left out. The 14 open layers of release 2026-12 took 15 minutes with six workers.</p>
+      <p>The nanopublication count equals the open projection's descriptions, the counts per pattern equal the build's, and <code>rete validate</code> found every exported layer valid. The same build always gives byte-identical files.</p>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Largest layers</th><th class="num">Nanopublications</th><th class="num">Quads</th></tr></thead>
+        <tbody id="layers"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="signing">
+  <div class="wrap cols">
+    <div>
+      <h2>Tobias's tooling signs them, once two things change</h2>
+      <p>nanopub-java 1.102.1 ran in a container with no network, with a throwaway key and an obviously fake signer, and the key was shredded afterwards. All 5,227 PhysioMap nanopublications checked as valid unsigned, and all came out trusty with valid signatures. Signing added exactly five signature triples to each and changed nothing else but the IRIs. Changing one licence IRI in a signed copy made the check report it as not trusty.</p>
+      <p>Two changes are needed. Graph and node names should sit under a nanopublication IRI ending in a slash, not after a <code>#</code>, which the trusty transform escapes. Pubinfo should also gain a type, a label and a creator who is also the signer. At about 7 ms each, signing all 8.5 million takes about 3 hours split six ways. The real key stays with the owner.</p>
+    </div>
+    <div class="scroll">
+      <table class="dark">
+        <thead><tr><th>What <code>np check</code> reports</th><th class="c">today</th><th class="c">proposed</th><th class="c">proposed, signed</th></tr></thead>
+        <tbody id="issues"></tbody>
+      </table>
+      <p style="font-size:14px;margin-top:10px">Templates and the age of the creation time are network conventions, not validity. The signed example names a fake signer, hence the last row.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="rete">
+  <div class="wrap cols">
+    <div>
+      <h2>rete answers exactly, once joins across graphs are rewritten</h2>
+      <p>rete 0.7.10 built one 1.98 GB file from the export, 238.4 million quads in 34.0 million named graphs, in 65 minutes with a 16 GB budget. Every answer matched DuckDB over the build: 198 descriptions mention aspirin, and 120 describe inhibition of COX-1 (ChEMBL 60, GtoPdb 32, DrugCentral 28).</p>
+      <p>Lookups take well under a second, and so does matching inside the assertion graphs. The slow part is joining each assertion graph to its nanopublication's head and pubinfo graphs. Inside <code>GRAPH ?g { }</code>, rete uses a constant as a seek key but not a variable bound by the join, so each such pattern passes over every quad of its predicate. Writing those patterns outside <code>GRAPH</code> and running with <code>--union-default-graph</code> gives the identical 120 COX-1 rows in 2.9 s, down from 46 s.</p>
+    </div>
+    <div>
+      <h3>Query times on the biostellar file, warm cache</h3>
+      <div class="q" id="qt"></div>
+    </div>
+  </div>
+  <div class="wrap" id="repro" style="margin-top:32px"></div>
+</section>
+
+<section class="band" id="tobias">
+  <div class="wrap cols">
+    <div>
+      <h2>Questions for Tobias Kuhn</h2>
+      <ol>
+        <li>Namespace. Keep our own, <code>w3id.org/biostellar/np/&lt;hash&gt;/RA…</code>, or use <code>w3id.org/np/RA…</code> like the rest of the network?</li>
+        <li>Pubinfo. What do the network and Nanodash expect at a minimum, and is there a template for generated, pattern-shaped assertions?</li>
+        <li>Scale. Is one biostellar key for 8.5 million nanopublications the right model, and should that volume go to the registry or out as a dump?</li>
+        <li>Provenance and updates. Is there a preferred property for evidence classes, and how should supersession be stated when a source revises or retracts a record?</li>
+        <li>Tooling. The trusty transform escapes <code>#</code> without warning, and <code>np sign</code> contacts the registries even without <code>--strict</code>.</li>
+      </ol>
+    </div>
+    <div id="carlos">
+      <h2>Feedback for Carlos Vivar Rios</h2>
+      <ol>
+        <li>Bound variables inside <code>GRAPH ?g { }</code>. Use them as seek keys, as the union default graph already does. Reproduced on public data, below.</li>
+        <li>Dataset Card. Profile the union of named graphs when the default graph is empty, as in any nanopublication file.</li>
+        <li>Build cost. A quads-only mode, since six empty triple orders were written alongside the four quad orders.</li>
+        <li>Private hosting. Is a range read with an authorisation header the intended way to share restricted data without redistributing it?</li>
+        <li>Labels. A separate labels graph from biostellar's names table would give rete's text index something to search.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="next">
+  <div class="wrap cols">
+    <div>
+      <h2>Next steps wait on three decisions</h2>
+      <ol>
+        <li>The owner settles the IRI form and pubinfo, ideally after Tobias replies. Re-exporting takes 15 minutes and rebuilding the rete file about an hour.</li>
+        <li>The owner creates the biostellar signing key on their own machine and signs a first subset, such as the descriptions biostellar originates.</li>
+        <li>The owner decides what, if anything, is shared with either collaborator. Each share is a separate decision while biostellar is research only.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Where things are</h3>
+      <p>The export code is on branch <code>export</code> of the private biostellar-kg repository. The export, the rete file, the queries and the write-ups are in the biostellar project folder under <code>np/</code>, and the example nanopublications and the public reproduction are in <code>np/share/</code>.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><p>About the graph itself, see the <a href="../">biostellar-kg page</a>.</p><p>biostellar-kg, Institute of Data Science, Maastricht University. Export of 4 December and tests of 4 to 6 December 2026. Page written 6 December 2026.</p></div></footer>
+
+<script>
+{
+const fmt=n=>n.toLocaleString("en-GB");
+const L=[["Open Targets",4027448,124850888],["ChEMBL",2020899,64148164],["GO annotations",1907922,34785591],["HPO annotations",268146,4945084],["Reactome",88645,3922796],["Rhea",45689,2009245],["Eight more open layers",142327,3723034]];
+document.getElementById("layers").innerHTML=L.map(l=>`<tr><td>${l[0]}</td><td class="num">${fmt(l[1])}</td><td class="num">${fmt(l[2])}</td></tr>`).join("")+`<tr><td><b>All 14 open layers</b></td><td class="num"><b>8,501,076</b></td><td class="num"><b>238,384,802</b></td></tr>`;
+const I=[["No label",1,0,0],["No types",1,0,0],["Unexpected graph IRIs",1,1,0],["Signer is not a creator","","",1],["No assertion or provenance template",1,1,1],["Creation time older than one hour",1,1,1]];
+const m=v=>v===""?"":(v?"yes":"no");
+document.getElementById("issues").innerHTML=I.map(r=>`<tr><td>${r[0]}</td><td class="c">${m(r[1])}</td><td class="c">${m(r[2])}</td><td class="c">${m(r[3])}</td></tr>`).join("");
+const Q=[["a whole nanopublication",319,""],["mentions of aspirin",333,""],["count of nanopublications",542,""],["counts per pattern",550,""],["evidence by source",582,""],["COX-1 inhibitors by source",25089,"hot"],["COX-1 inhibitors via pubinfo",26444,"hot"],["COX-1 inhibitors, plain join",46133,"hot"],["COX-1 inhibitors, assertion graphs only",2766,"fix"],["COX-1 inhibitors, head and pubinfo outside GRAPH",2937,"fix"]];
+const lg=v=>Math.log10(v/100)/Math.log10(60000/100)*100;
+document.getElementById("qt").innerHTML=Q.map(q=>`<div class="r"><span>${q[0]}</span><div class="tr"><div class="b ${q[2]}" style="width:${lg(q[1]).toFixed(1)}%"></div></div><span class="v">${q[1]<1000?q[1]+" ms":(q[1]/1000).toFixed(1)+" s"}</span></div>`).join("")+`<p style="font-size:13px;margin-top:6px">Bars on a logarithmic scale from 0.1 s to 60 s.</p>`;
+const R=`<h3>Reproduced on public data</h3><p>On RiverBench's public nanopubs dump (the first 5 million freely licensed nanopublications of April 2018, 171.9 million quads in 20 million graphs, built in 42 minutes), 120 DisGeNET assertion graphs name one disease, and 63 rows relate it to a gene, a count checked independently over the N-Quads.</p><div class="scroll"><table><thead><tr><th>Query on the public dump</th><th class="num">Time</th><th class="num">Rows</th></tr></thead><tbody>${[["head lookup, constant",0.22,1],["head lookup, the same term through VALUES",10.5,1],["head lookup, the same through VALUES, union default graph",0.15,1],["match inside the 120 assertion graphs",0.41,63],["then join the head graph",10.7,63],["then join head and pubinfo",19.6,63],["head pattern written first",106,63],["head and pubinfo outside GRAPH, union default graph",0.44,63]].map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]} s</td><td class="num">${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
+if(R){document.getElementById("repro").innerHTML=R;}
+}
+</script>
+</body>
+</html>

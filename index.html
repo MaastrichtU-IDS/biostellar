@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>biostellar knowledge graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a project page for colleagues, calm and exact
+   IDEA a night sky survey plate, sources as catalogued layers of one field of stars
+   PICTURE descriptions per source layer, one bar each, coloured by licence tier
+   COLOUR plum-black ground, white ink, rose for open, dusk for share-alike, hatched grey for restricted
+   TYPE Inter Tight 300 display + Inter text
+   LAYOUT title and figures across the top, layer chart full width beneath; phone stacks title, chart, figures */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--soft:#d9cfe0;--mute:#a998b4;--line:#3a2a42;--panel:#22152a;--rose:#ff8fa3;--dusk:#8f7aa8;--rest:#6b5a72}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--rose)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.note{background:#2b1a33;border-bottom:1px solid var(--line);padding:10px max(5vw,16px);font-size:14px;color:var(--soft)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-weight:300;font-size:clamp(40px,6vw,72px)}
+h2{font-weight:500;font-size:clamp(26px,3vw,36px);margin-bottom:14px;text-wrap:balance}
+h3{font-weight:600;font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch;color:var(--soft)}
+.lede{font-size:clamp(18px,2vw,22px);color:var(--ink);max-width:40ch;margin-top:14px;font-weight:300;font-family:"Inter Tight",Inter,sans-serif;line-height:1.3}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px 24px}
+.fig b{display:block;font:300 clamp(28px,3.4vw,40px)/1 "Inter Tight",sans-serif;white-space:nowrap}
+.fig span{font-size:14px;color:var(--mute)}
+.chart{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line);padding-top:18px}
+.chart .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline;margin-bottom:12px}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:5px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:14px}
+.row .n{color:var(--soft)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--soft)}
+.track{height:18px;position:relative}
+.bar{height:100%;border-radius:0 3px 3px 0;min-width:2px}
+.t-open{background:var(--rose)}
+.t-sa{background:var(--dusk)}
+.t-r{background:repeating-linear-gradient(135deg,var(--rest) 0 4px,#3d2f44 4px 8px)}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px}
+.light{background:#fbf7fc;color:#1a0f1f}
+.light p{color:#3b2c44}
+.light a{color:#b0254a}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.cov{display:grid;gap:14px}
+.cov .m{font-size:14px;font-weight:600;margin-bottom:4px}
+.cov .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:14px}
+.cov .r .v{text-align:right;font-variant-numeric:tabular-nums}
+.cov .tr{height:14px;background:#efe6f2;border-radius:2px}
+.cov .b{height:100%;border-radius:2px}
+.b-opt{background:#9b8aa6}.b-open{background:#e0566f}.b-full{background:#5b3f6e}
+.diag{background:var(--panel);border:1px solid var(--line);border-radius:8px;position:relative;min-height:300px}
+.diag svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:14px;margin-top:8px}
+.step{border-top:2px solid var(--rose);padding-top:10px}
+.step p{font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid #e3d8e8;text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:#5a4a63}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font-size:.92em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{color:var(--mute)}
+@media(max-width:900px){.top,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:7em minmax(0,1fr) 5.6em;gap:8px}.cov .r{grid-template-columns:6.5em minmax(0,1fr) 3.2em}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid #e3d8e8}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);color:#5a4a63;text-align:left}}
+@media(prefers-reduced-motion:no-preference){.bar{animation:grow .9s ease-out both}@keyframes grow{from{transform:scaleX(0);transform-origin:left}}}
+</style>
+</head>
+<body>
+<div class="note">Research only, not for redistribution (owner decision, 18 November 2026). The repository is private and the graph is not yet released.</div>
+
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>biostellar-kg</h1>
+        <p class="lede">One biomedical knowledge graph built from primary sources, where every statement is a SULO design pattern with its own source, evidence and licence.</p>
+      </div>
+      <div class="figs">
+        <div class="fig"><b>9,998,418</b><span>descriptions in release 2026-12</span></div>
+        <div class="fig"><b>16</b><span>source layers, 14 of them open</span></div>
+        <div class="fig"><b>394,760</b><span>classes from 9 ontologies</span></div>
+        <div class="fig"><b>3,158,753</b><span>identifier clusters</span></div>
+      </div>
+    </div>
+    <div class="chart">
+      <div class="cap">
+        <h3>Descriptions by source layer, release 2026-12</h3>
+        <div class="key"><span><i class="t-open"></i>open</span><span><i class="t-sa"></i>open share-alike</span><span><i class="t-r"></i>restricted, never redistributed</span></div>
+      </div>
+      <div class="rows" id="layers"></div>
+    </div>
+    <div class="links"><a href="#why">Why another graph</a><a href="#pattern">Statements as patterns</a><a href="#build">How it is built</a><a href="#sources">Sources and licences</a><a href="#outputs">Outputs</a></div>
+  </div>
+</header>
+
+<section class="band light" id="why">
+  <div class="wrap cols">
+    <div>
+      <h2>Existing graphs lack sign and context for drug mechanisms</h2>
+      <p>Linked data graphs such as Bio2RDF kept each source's own vocabulary, so a query across sources had to know every source's terms. Property graphs built for machine learning, such as OptimusKG, PrimeKG and Hetionet, are easy to search but their edges are flat triples with thin evidence, and several mix in sources whose licences forbid redistribution.</p>
+      <p>Mapping 2,102 steps of 301 DrugMechDB mechanism paths onto candidate sources showed the cost. OptimusKG had a direct edge for 30.5% of steps, but only 13.8% with a compatible sign and none with cell or tissue context. The union of all sources reached 59.5% direct coverage, so the knowledge exists but is scattered.</p>
+      <p>biostellar keeps every source in its own layer, gives every fact one explicit ontological commitment under SULO, and generates the views tools need (path graphs for TESSERA, Biolink property graphs) from that one model.</p>
+    </div>
+    <div>
+      <h3>Coverage of the same 2,102 DrugMechDB steps</h3>
+      <p style="font-size:14px">Share of steps with a matching edge. Open core and full graph as projected on 14 November 2026 with GO's own relations. The full graph adds CTD.</p>
+      <div class="cov" id="cov"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pattern">
+  <div class="wrap cols">
+    <div>
+      <h2>Every statement is a small, typed pattern</h2>
+      <p>A description is not an edge but a pattern from the Simplified Upper-Level Ontology. Participants are typed by the classes a source names, and each takes part in a step through a role. Processes follow the PRO pattern, values and quantities the SOLID pattern.</p>
+      <p>Because every statement has the same shape, it can carry sign, cell or tissue context, quantities and evidence, and any source or kind of statement can be removed before an evaluation. The release has 65 patterns, from <code>action:INHIBITOR</code> to <code>has-affinity</code> and <code>has-phenotype</code>.</p>
+      <p>The drawing shows one ChEMBL mechanism, aspirin inhibiting prostaglandin G/H synthase 1 (COX-1).</p>
+    </div>
+    <div class="diag" aria-label="SULO pattern for aspirin inhibiting COX-1"><svg id="pat"></svg></div>
+  </div>
+</section>
+
+<section class="band light" id="build">
+  <div class="wrap">
+    <h2>Built reproducibly from versioned sources</h2>
+    <div class="steps">
+      <div class="step"><h3>Fetch</h3><p>Each source's downloads are recorded with their checksums and release.</p></div>
+      <div class="step"><h3>Build layers</h3><p>One versioned reader per source writes its descriptions as a parquet layer, tagged with tier and licence.</p></div>
+      <div class="step"><h3>Map and classify</h3><p>An identifier map joins equivalent identifiers under preferred prefixes, and class tables align 9 ontologies with SULO.</p></div>
+      <div class="step"><h3>Project</h3><p>Path graphs for TESSERA, Biolink views and nanopublications are generated from the layers, never edited by hand.</p></div>
+      <div class="step"><h3>Check</h3><p>SHACL shapes, OWL reasoning, a Biolink check and a clean rebuild that must reproduce every row.</p></div>
+    </div>
+    <div class="cols" style="margin-top:28px">
+      <div>
+        <h3>Checks on the first release</h3>
+        <p>The SHACL shapes passed on every description of the 20 November build (9,993,191, no violation). The schema of SULO 0.2.14 with all aligned classes is consistent under rustdl and Konclude, with no unsatisfiable class. The Biolink 4.4.6 check found no unknown predicate or qualifier, and a clean rebuild from the same downloads gave the same rows in every table.</p>
+      </div>
+      <div>
+        <h3>The frozen release</h3>
+        <p>Release 2026-12 was built at commit 4b2ddc4 on 27 November 2026 and frozen for the TESSERA mechanism study for ISMB 2027. Its manifest records every input checksum, the code commit and the build parameters, so any statement can be traced and the release rebuilt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band light" id="sources" style="padding-top:0">
+  <div class="wrap">
+    <h2>Sources keep their own licence</h2>
+    <p>A description derived from a source keeps that source's licence. Data biostellar originates is CC0. CTD and openFDA (MedDRA terms) are used in the full graph for research but stay out of the open core. DailyMed mechanisms join once a dailymed-dmoa-kg release exists.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Source</th><th>Release</th><th>Licence</th><th>Tier</th><th class="num">Descriptions</th></tr></thead>
+        <tbody id="src"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="outputs">
+  <div class="wrap cols">
+    <div>
+      <h2>What the graph produces</h2>
+      <p>The open core projection (all layers but CTD and openFDA) feeds TESSERA's path search and evaluation of mechanism explanations. Source tags let an evaluation remove any source or edge type to control leakage, for example the DailyMed layer for the pairs being judged.</p>
+      <p>The open layers also export as 8,501,076 nanopublications, one per description, explored with Tobias Kuhn (nanopublications) and Carlos Vivar Rios (rete). That work has <a href="np/">its own page</a>.</p>
+    </div>
+    <div>
+      <h3>Next</h3>
+      <p>Mechanistic relation extraction from the literature, since explanations that end in co-mention associations score low with judges. Signing and publishing nanopublications once the format is settled. Each step is the owner's decision.</p>
+      <p>Code under Apache 2.0 in the private repository MaastrichtU-IDS/biostellar-kg.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><p>biostellar-kg, Institute of Data Science, Maastricht University. Figures from the release 2026-12 manifest and design section 10.1. Page written 6 December 2026.</p></div></footer>
+
+<script>
+{
+const S=[
+ ["Open Targets","opentargets","25.06","CC0 1.0","open",4027448],
+ ["ChEMBL","chembl","37","CC BY-SA 3.0","sa",2020899],
+ ["GO annotations","goa","2026-05-21","CC BY 4.0","open",1907922],
+ ["CTD","ctd","2026-10-29","CTD terms","r",1383037],
+ ["HPO annotations","hpo","2026-09-02","HPO licence","open",268146],
+ ["openFDA","openfda","25.06","MedDRA terms","r",114305],
+ ["Reactome","reactome","98","CC0 1.0","open",88645],
+ ["Rhea","rhea","2026-11-13","CC BY 4.0","open",45689],
+ ["SIGNOR","signor","2026-11-13","CC BY 4.0","open",39309],
+ ["GtoPdb","gtopdb","2026.3.1","ODbL 1.0","sa",33451],
+ ["InterPro","interpro","2026-10-30","CC0 1.0","open",29922],
+ ["DrugCentral","drugcentral","2027","CC BY-SA 4.0","sa",20904],
+ ["GO regulation axioms","goaxioms","2026-07-26","CC BY 4.0","open",8190],
+ ["PhysioMap","physiomap","1.1.1","CC BY 4.0","open",5227],
+ ["Mondo","mondo","2026-11-03","CC BY 4.0","open",3489],
+ ["GO-CAM","gocam","7232dbf","CC BY 4.0","open",1835]];
+const tier={open:["t-open","open"],sa:["t-sa","open share-alike"],r:["t-r","restricted"]};
+const max=S[0][5],fmt=n=>n.toLocaleString("en-GB");
+document.getElementById("layers").innerHTML=S.map(s=>`<div class="row"><span class="n">${s[0]}</span><div class="track"><div class="bar ${tier[s[4]][0]}" style="width:${(100*s[5]/max).toFixed(2)}%"></div></div><span class="v">${fmt(s[5])}</span></div>`).join("");
+document.getElementById("src").innerHTML=S.map(s=>`<tr><td data-l="Source">${s[0]}</td><td data-l="Release">${s[2]}</td><td data-l="Licence">${s[3]}</td><td data-l="Tier">${tier[s[4]][1]}</td><td class="num" data-l="Descriptions">${fmt(s[5])}</td></tr>`).join("");
+const C=[["Direct edge",[30.5,25.1,27.6]],["Within two hops",[57.2,51.6,63.7]],["With compatible sign",[13.8,14.0,16.9]],["With cell or tissue context",[0,10.4,10.2]]];
+const G=[["OptimusKG","b-opt"],["biostellar open","b-open"],["biostellar full","b-full"]];
+document.getElementById("cov").innerHTML=C.map(c=>`<div><div class="m">${c[0]}</div>${c[1].map((v,i)=>`<div class="r"><span>${G[i][0]}</span><div class="tr"><div class="b ${G[i][1]}" style="width:${v/70*100}%"></div></div><span class="v">${v.toFixed(1)}%</span></div>`).join("")}</div>`).join("");
+const s=document.getElementById("pat");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+ const y1=H*.24,y2=H*.52,y3=H*.8,xL=W*.2,xR=W*.8,xM=W*.5,bw=narrow?W*.36:W*.3,bh=46;
+ const box=(x,y,t,sub,fill,ink)=>`<g><rect x="${x-bw/2}" y="${y-bh/2}" width="${bw}" height="${bh}" rx="6" fill="${fill}"/><text x="${x}" y="${y-3}" text-anchor="middle" font-size="14" font-weight="600" fill="${ink}">${t}</text><text x="${x}" y="${y+14}" text-anchor="middle" font-size="12" fill="${ink}" opacity=".8">${sub}</text></g>`;
+ const line=(xa,ya,xb,yb,lab,lx,ly)=>`<line x1="${xa}" y1="${ya}" x2="${xb}" y2="${yb}" stroke="#a998b4" stroke-width="1.5"/><text x="${lx}" y="${ly}" text-anchor="middle" font-size="12" fill="#d9cfe0" class="lb">${lab}</text>`;
+ s.innerHTML=`<style>.lb{paint-order:stroke;stroke:#22152a;stroke-width:4px}</style>`+
+ line(xM,y1+bh/2,xL,y2-bh/2,"hasParticipant",(xM+xL)/2-(narrow?0:14),(y1+y2)/2)+
+ line(xM,y1+bh/2,xR,y2-bh/2,"hasParticipant",(xM+xR)/2+(narrow?0:14),(y1+y2)/2)+
+ line(xL,y2+bh/2,xL,y3-bh/2,"isFeatureOf",xL,(y2+y3)/2+4)+
+ line(xR,y2+bh/2,xR,y3-bh/2,"isFeatureOf",xR,(y2+y3)/2+4)+
+ box(xM,y1,"step s1","a bs:Inhibition","#ff8fa3","#1a0f1f")+
+ box(xL,y2,"role r1","a bs:AgentRole","#8f7aa8","#fff")+
+ box(xR,y2,"role r2","a bs:TargetRole","#8f7aa8","#fff")+
+ box(xL,y3,"drug",narrow?"CHEMBL25":"a ChEMBL:CHEMBL25","#fff","#1a0f1f")+
+ box(xR,y3,"target",narrow?"P23219":"a UniProtKB:P23219","#fff","#1a0f1f");};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
